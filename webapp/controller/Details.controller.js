@@ -1,9 +1,13 @@
 sap.ui.define([
-    "sap/ui/core/mvc/Controller","sap/m/MessageToast","sap/m/MessageBox"
-], function (Controller,MessageToast,MessageBox) {
+    "sap/ui/core/mvc/Controller",
+    "sap/m/MessageToast",
+    "sap/m/MessageBox",
+    "sap/ui/core/Fragment"
+], function (Controller, MessageToast, MessageBox, Fragment) {
     "use strict";
 
     return Controller.extend("sprintboard.controller.Details", {
+
         onInit: function () {
             this.getView().attachModelContextChange(function () {
                 const oContext = this.getView().getBindingContext("taskModel");
@@ -21,19 +25,18 @@ sap.ui.define([
             }, this);
         },
 
-      
-
         onNavBack: function () {
-        const oRootView = this.getOwnerComponent().getRootControl();
+            const oRootView = this.getOwnerComponent().getRootControl();
+            const oApp = oRootView.byId("app");
 
-        const oApp = oRootView.byId("app");
-
-        oApp.back();
+            oApp.back();
         },
+
         onMarkDone: function () {
             const oContext = this.getView().getBindingContext("taskModel");
 
             oContext.setProperty("status", "Done");
+
             const oAppController = this.getOwnerComponent()
                 .getRootControl()
                 .getController();
@@ -42,59 +45,91 @@ sap.ui.define([
 
             MessageToast.show("Task marked as Done!");
         },
-        
+
+        // Gets controls from the separately identified edit dialog
+        _getDialogControl: function (sId) {
+            return Fragment.byId(
+                this.getView().createId("detailsEditDialog"),
+                sId
+            );
+        },
 
         onEditTask: async function () {
-            //loads the fragment and opens the dialog
-            const oDialog = await this.loadFragment({
-                name: "sprintboard.view.TaskDialog"
-            });
-            // Get the binding context of the selected task
+
+            // Load the fragment only once, with its own unique ID
+            if (!this._pEditDialog) {
+                this._pEditDialog = this.loadFragment({
+                    name: "sprintboard.view.TaskDialog",
+                    id: "detailsEditDialog"
+                });
+            }
+
+            const oDialog = await this._pEditDialog;
+
             const oContext = this.getView().getBindingContext("taskModel");
 
-            this.byId("titleInput").setValue(
+            if (!oContext) {
+                MessageToast.show("Task context not found!");
+                return;
+            }
+
+            this._getDialogControl("titleInput").setValue(
                 oContext.getProperty("title")
             );
-            this.byId("categoryInput").setSelectedKey(
+
+            this._getDialogControl("categoryInput").setSelectedKey(
                 oContext.getProperty("category")
             );
-            const sPriority = oContext.getProperty("priority");
 
+            const sPriority = oContext.getProperty("priority");
             const iPriorityIndex = ["Low", "Medium", "High"].indexOf(sPriority);
 
-            this.byId("priorityInput").setSelectedIndex(iPriorityIndex);
-            this.byId("statusInput").setSelectedKey(
+            this._getDialogControl("priorityInput").setSelectedIndex(
+                iPriorityIndex
+            );
+
+            this._getDialogControl("statusInput").setSelectedKey(
                 oContext.getProperty("status")
             );
-            this.byId("dueDateInput").setValue(
+
+            this._getDialogControl("dueDateInput").setValue(
                 oContext.getProperty("dueDate")
             );
-            this.byId("descriptionInput").setValue(
+
+            this._getDialogControl("descriptionInput").setValue(
                 oContext.getProperty("description") || ""
             );
-            this.byId("favoriteInput").setSelected(
+
+            this._getDialogControl("favoriteInput").setSelected(
                 oContext.getProperty("favorite")
             );
 
-
             oDialog.open();
-
         },
+
         onSaveTask: function () {
 
-            const sTitle = this.byId("titleInput").getValue().trim();
+            const oContext = this.getView().getBindingContext("taskModel");
+
+            if (!oContext) {
+                MessageToast.show("Task context not found!");
+                return;
+            }
+
+            const sTitle = this._getDialogControl("titleInput")
+                .getValue().trim();
 
             if (sTitle.length < 4 || sTitle.length > 70) {
-                this.byId("titleInput").setValueState("Error");
-                this.byId("titleInput").setValueStateText(
+                this._getDialogControl("titleInput").setValueState("Error");
+                this._getDialogControl("titleInput").setValueStateText(
                     "Title must contain 4 to 70 characters"
                 );
                 return;
             }
 
-            this.byId("titleInput").setValueState("None");
+            this._getDialogControl("titleInput").setValueState("None");
 
-            const oDatePicker = this.byId("dueDateInput");
+            const oDatePicker = this._getDialogControl("dueDateInput");
             const oDate = oDatePicker.getDateValue();
             const sDueDate = oDatePicker.getValue();
 
@@ -104,54 +139,56 @@ sap.ui.define([
                     "Please enter a valid calendar date"
                 );
                 return;
-          }
+            }
 
-           oDatePicker.setValueState("None");
-           const sDescription = this.byId("descriptionInput").getValue().trim();
+            oDatePicker.setValueState("None");
+
+            const sDescription = this._getDialogControl("descriptionInput")
+                .getValue().trim();
 
             if (sDescription.length > 250) {
-                this.byId("descriptionInput").setValueState("Error");
-                this.byId("descriptionInput").setValueStateText(
-                    "Description cannot exceed 250 characters"
-                );
+                this._getDialogControl("descriptionInput")
+                    .setValueState("Error");
+
+                this._getDialogControl("descriptionInput")
+                    .setValueStateText(
+                        "Description cannot exceed 250 characters"
+                    );
                 return;
             }
 
-            this.byId("descriptionInput").setValueState("None");
-            oContext.setProperty("description", sDescription);
+            this._getDialogControl("descriptionInput")
+                .setValueState("None");
 
-            
-        
             oContext.setProperty("title", sTitle);
 
             oContext.setProperty(
                 "category",
-                this.byId("categoryInput").getSelectedKey()
+                this._getDialogControl("categoryInput").getSelectedKey()
             );
 
             oContext.setProperty(
                 "priority",
-                this.byId("priorityInput").getSelectedButton().getText()
+                this._getDialogControl("priorityInput")
+                    .getSelectedButton().getText()
             );
 
             oContext.setProperty(
                 "status",
-                this.byId("statusInput").getSelectedKey()
+                this._getDialogControl("statusInput").getSelectedKey()
             );
 
-            // oContext.setProperty(
-            //     "dueDate",
-            //     this.byId("dueDateInput").getValue()
-            // );
+            oContext.setProperty("dueDate", sDueDate);
 
-           
+            oContext.setProperty("description", sDescription);
+
             oContext.setProperty(
                 "favorite",
-                this.byId("favoriteInput").getSelected()
+                this._getDialogControl("favoriteInput").getSelected()
             );
 
+            this._getDialogControl("taskDialog").close();
 
-            this.byId("taskDialog").close();
             const oAppController = this.getOwnerComponent()
                 .getRootControl()
                 .getController();
@@ -159,12 +196,12 @@ sap.ui.define([
             oAppController.updateTaskCounts();
 
             MessageToast.show("Task updated successfully!");
-            
+        },
 
-        },
         onCancelTask: function () {
-            this.byId("taskDialog").close();
+            this._getDialogControl("taskDialog").close();
         },
+
         onDeleteTask: function () {
             MessageBox.confirm(
                 "Are you sure you want to delete this task?",
@@ -178,18 +215,26 @@ sap.ui.define([
 
                     onClose: function (sAction) {
                         if (sAction === MessageBox.Action.DELETE) {
-                            const oContext = this.getView().getBindingContext("taskModel");
+
+                            const oContext = this.getView()
+                                .getBindingContext("taskModel");
+
                             const sTaskId = oContext.getProperty("id");
 
-                            const oModel = this.getView().getModel("taskModel");
+                            const oModel = this.getView()
+                                .getModel("taskModel");
+
                             const aTasks = oModel.getProperty("/tasks");
+
                             const iIndex = aTasks.findIndex(function (oTask) {
                                 return oTask.id === sTaskId;
                             });
 
                             if (iIndex !== -1) {
                                 aTasks.splice(iIndex, 1);
+
                                 oModel.setProperty("/tasks", aTasks);
+
                                 const oAppController = this.getOwnerComponent()
                                     .getRootControl()
                                     .getController();
@@ -197,6 +242,7 @@ sap.ui.define([
                                 oAppController.updateTaskCounts();
 
                                 MessageToast.show("Task deleted successfully!");
+
                                 this.onNavBack();
                             }
                         }
@@ -204,21 +250,24 @@ sap.ui.define([
                 }
             );
         },
+
         onDescriptionChange: function (oEvent) {
 
             const sDescription = oEvent.getParameter("value");
 
-            this.byId("descriptionCounter").setText(
+            const sFragmentPrefix = this.getView()
+                .createId("detailsEditDialog");
+
+            const oSource = oEvent.getSource();
+
+            const oCounter = oSource.getId().startsWith(sFragmentPrefix)
+                ? this._getDialogControl("descriptionCounter")
+                : this.byId("descriptionCounter");
+
+            oCounter.setText(
                 sDescription.length + "/250 characters"
             );
-
-        },
-
-
-
-
-
-
+        }
 
     });
 });
