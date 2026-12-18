@@ -1,0 +1,11 @@
+{
+  "name": "sprintboard",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "ui5 serve -o index.html"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^4.1.0"
+  }
+}

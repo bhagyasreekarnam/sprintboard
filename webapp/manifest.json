@@ -1,0 +1,37 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "sprintboard",
+    "type": "application",
+    "title": "SprintBoard Lite",
+    "description": "A simple task tracking application",
+    "applicationVersion": {
+      "version": "1.0.0"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "rootView": {
+      "viewName": "sprintboard.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
