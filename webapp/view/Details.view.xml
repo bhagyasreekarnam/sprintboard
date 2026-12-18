@@ -36,8 +36,22 @@
                     text="{taskModel>dueDate}" />
 
                 <Label text="Description" />
+                <TextArea
+                    id="descriptionInput"
+                    width="100%"
+                    rows="4"
+                    maxLength="250"
+                    liveChange=".onDescriptionChange"
+                    placeholder="Enter task description"
+                />
+                <Text
+                    id="descriptionCounter"
+                    text="0/250 characters"
+                    class="sapUiTinyMarginTop"
+                />
 
-                <Text text="{taskModel>description}" />
+
+                <Text text="{description}" />
                 <Button
                 text="Mark as Done"
                 type="Accept"

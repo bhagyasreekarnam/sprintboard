@@ -19,6 +19,19 @@
                         icon="sap-icon://add"
                         type="Emphasized"
                         press=".onAddTask" />
+                    <HBox class="sapUiSmallMargin" justifyContent="SpaceAround">
+                        <ObjectStatus
+                            title="Total Tasks"
+                            text="{taskModel>/totalCount}" />
+
+                        <ObjectStatus
+                            title="Open"
+                            text="{taskModel>/openCount}" />
+
+                        <ObjectStatus
+                            title="Done"
+                            text="{taskModel>/doneCount}" />
+                    </HBox>
                 <HBox
                         alignItems="Center"
                         justifyContent="Start"
@@ -97,11 +110,16 @@
 
                     <Table
                         id="taskTable"
-                        items="{taskModel>/tasks}"
+                        items="{
+                            path: 'taskModel>/tasks',
+                            groupHeaderFactory: '.getGroupHeader'
+                        }"
+                        
                         growing="true"
                         growingScrollToLoad="true"
                         itemPress=".onTaskPress"
-                        mode="SingleSelectMaster">
+                        mode="SingleSelectMaster"
+                        noDataText="No tasks found. Try changing your filters or add a new task.">
 
                         <columns>
                             <Column>

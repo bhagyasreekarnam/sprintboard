@@ -4,6 +4,22 @@ sap.ui.define([
     "use strict";
 
     return Controller.extend("sprintboard.controller.Details", {
+        onInit: function () {
+            this.getView().attachModelContextChange(function () {
+                const oContext = this.getView().getBindingContext("taskModel");
+
+                if (!oContext) {
+                    return;
+                }
+
+                const sTaskId = oContext.getProperty("id");
+
+                if (!sTaskId) {
+                    MessageBox.error("Task not found!");
+                    this.onNavBack();
+                }
+            }, this);
+        },
 
       
 
@@ -18,6 +34,11 @@ sap.ui.define([
             const oContext = this.getView().getBindingContext("taskModel");
 
             oContext.setProperty("status", "Done");
+            const oAppController = this.getOwnerComponent()
+                .getRootControl()
+                .getController();
+
+            oAppController.updateTaskCounts();
 
             MessageToast.show("Task marked as Done!");
         },
@@ -73,20 +94,34 @@ sap.ui.define([
 
             this.byId("titleInput").setValueState("None");
 
-            const sDueDate = this.byId("dueDateInput").getValue();
+            const oDatePicker = this.byId("dueDateInput");
+            const oDate = oDatePicker.getDateValue();
+            const sDueDate = oDatePicker.getValue();
 
-            if (!sDueDate || !this.byId("dueDateInput").isValidValue()) {
-                this.byId("dueDateInput").setValueState("Error");
-                this.byId("dueDateInput").setValueStateText(
-                    "Please enter a valid due date"
+            if (!sDueDate || !oDatePicker.isValidValue() || !oDate) {
+                oDatePicker.setValueState("Error");
+                oDatePicker.setValueStateText(
+                    "Please enter a valid calendar date"
+                );
+                return;
+          }
+
+           oDatePicker.setValueState("None");
+           const sDescription = this.byId("descriptionInput").getValue().trim();
+
+            if (sDescription.length > 250) {
+                this.byId("descriptionInput").setValueState("Error");
+                this.byId("descriptionInput").setValueStateText(
+                    "Description cannot exceed 250 characters"
                 );
                 return;
             }
 
-            this.byId("dueDateInput").setValueState("None");
-            
-            const oContext = this.getView().getBindingContext("taskModel");
+            this.byId("descriptionInput").setValueState("None");
+            oContext.setProperty("description", sDescription);
 
+            
+        
             oContext.setProperty("title", sTitle);
 
             oContext.setProperty(
@@ -109,19 +144,22 @@ sap.ui.define([
             //     this.byId("dueDateInput").getValue()
             // );
 
-            oContext.setProperty(
-                "description",
-                this.byId("descriptionInput").getValue()
-            );
-
+           
             oContext.setProperty(
                 "favorite",
                 this.byId("favoriteInput").getSelected()
             );
 
+
             this.byId("taskDialog").close();
+            const oAppController = this.getOwnerComponent()
+                .getRootControl()
+                .getController();
+
+            oAppController.updateTaskCounts();
 
             MessageToast.show("Task updated successfully!");
+            
 
         },
         onCancelTask: function () {
@@ -152,6 +190,11 @@ sap.ui.define([
                             if (iIndex !== -1) {
                                 aTasks.splice(iIndex, 1);
                                 oModel.setProperty("/tasks", aTasks);
+                                const oAppController = this.getOwnerComponent()
+                                    .getRootControl()
+                                    .getController();
+
+                                oAppController.updateTaskCounts();
 
                                 MessageToast.show("Task deleted successfully!");
                                 this.onNavBack();
@@ -160,6 +203,15 @@ sap.ui.define([
                     }.bind(this)
                 }
             );
+        },
+        onDescriptionChange: function (oEvent) {
+
+            const sDescription = oEvent.getParameter("value");
+
+            this.byId("descriptionCounter").setText(
+                sDescription.length + "/250 characters"
+            );
+
         },
 
 

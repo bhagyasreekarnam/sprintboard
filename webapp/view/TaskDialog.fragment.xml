@@ -73,7 +73,13 @@
                 width="100%"
                 rows="3"
                 maxLength="250"
+                liveChange=".onDescriptionChange"
                 placeholder="Enter task description (optional)" />
+            <Text
+                id="descriptionCounter"
+                text="0/250 characters"
+                class="sapUiTinyMarginTop"
+            />
             <CheckBox
             id="favoriteInput"
             text="Mark as Favorite"
