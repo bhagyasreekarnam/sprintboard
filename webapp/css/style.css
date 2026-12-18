@@ -1,0 +1,37 @@
+/* Summary Cards */
+.summaryCard {
+    border: none !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    margin-bottom: 15px;
+}
+
+/* Completed - Green */
+.completedCard,
+.completedCard > .sapMPanelContent,
+.completedCard > .sapMPanelWrappingDiv,
+.completedCard .sapMPanelHdr {
+    background: #d1f5dc !important;
+}
+
+/* Due This Week - Blue */
+.dueCard,
+.dueCard > .sapMPanelContent,
+.dueCard > .sapMPanelWrappingDiv,
+.dueCard .sapMPanelHdr {
+    background: #d6eaff !important;
+}
+
+/* Open - Orange */
+.openCard,
+.openCard > .sapMPanelContent,
+.openCard > .sapMPanelWrappingDiv,
+.openCard .sapMPanelHdr {
+    background: #ffe8c2 !important;
+}
+
+/* Remove ObjectNumber semantic colors */
+.summaryCard .sapMObjectNumberText,
+.summaryCard .sapMObjectNumberUnit {
+    color: #222222 !important;
+}

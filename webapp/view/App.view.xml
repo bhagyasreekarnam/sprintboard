@@ -3,180 +3,236 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns:core="sap.ui.core"
     xmlns="sap.m">
+
     <App id="app">
-    <pages>
-    <Page
-        id="overviewPage"
-        title="SprintBoard Lite">
-            <content>
-                <VBox class="sapUiSmallMargin">
+        <pages>
+            <Page
+                id="overviewPage"
+                title="SprintBoard Lite">
 
-                    <Title
-                        text="My Tasks"
-                        level="H2" />
-                    <Button
-                        text="New Task"
-                        icon="sap-icon://add"
-                        type="Emphasized"
-                        press=".onAddTask" />
-                    <HBox class="sapUiSmallMargin" justifyContent="SpaceAround">
-                        <ObjectStatus
-                            title="Total Tasks"
-                            text="{taskModel>/totalCount}" />
+                <content>
+                    <VBox class="sapUiMediumMargin">
 
-                        <ObjectStatus
-                            title="Open"
-                            text="{taskModel>/openCount}" />
+                        <Title
+                            text="My Tasks"
+                            level="H2" />
 
-                        <ObjectStatus
-                            title="Done"
-                            text="{taskModel>/doneCount}" />
-                    </HBox>
-                <HBox
-                        alignItems="Center"
-                        justifyContent="Start"
-                        wrap="Wrap"
-                        class="sapUiSmallMarginBottom">
-                    
-                    <SearchField
-                        id="searchField"
-                        width="200px"
-                        placeholder="Search tasks..."
-                        liveChange=".onSearch" />
-                    <Label text="Filter by Status:" />
+                        <Button
+                            text="New Task"
+                            icon="sap-icon://add"
+                            type="Emphasized"
+                            press=".onAddTask"
+                            class="sapUiSmallMarginTop" />
 
-                    <Select
-                        id="statusFilter"
-                        width="200px"
-                        selectedKey="All"
-                        change=".onStatusChange">
+                        <!-- Dashboard Cards -->
+                        <HBox
+                            wrap="Wrap"
+                            justifyContent="SpaceBetween"
+                            class="sapUiMediumMarginTop">
 
-                        <items>
-                            <core:Item key="All" text="All Statuses" />
-                            <core:Item key="Open" text="Open" />
-                            <core:Item key="In Progress" text="In Progress" />
-                            <core:Item key="Done" text="Done" />
-                        </items>
+                            <Panel
+                                headerText="Completed Tasks"
+                                width="100%"
+                                class="sapUiTinyMarginBottom summaryCard completedCard">
 
-                    </Select>
-                    <Label text="Filter by Category:" />
+                                <content>
+                                    <ObjectNumber
+                                        number="{taskModel>/doneCount}"
+                                        state="Success"
+                                        emphasized="true" />
+                                </content>
+                            </Panel>
 
-                    <Select
-                        id="categoryFilter"
-                        width="200px"
-                        selectedKey="All"
-                        change=".onCategoryChange">
+                            <Panel
+                                headerText="Due This Week"
+                                width="100%"
+                                class="sapUiTinyMarginBottom summaryCard dueCard">
 
-                        <items>
-                            <core:Item key="All" text="All Categories" />
-                            <core:Item key="Onboarding" text="Onboarding" />
-                            <core:Item key="Learning" text="Learning" />
-                            <core:Item key="Planning" text="Planning" />
-                        </items>
+                                <content>
+                                    <ObjectNumber
+                                        number="{taskModel>/dueThisWeekCount}"
+                                        state="Information"
+                                        emphasized="true" />
+                                </content>
+                            </Panel>
 
-                    </Select>
-                    
-                    <Label text="Sort by:" />
-                    
-                    <Select
-                        id="sortSelect"
-                        width="220px"
-                        selectedKey="titleAsc"
-                        change=".onSortChange">
+                            <Panel
+                                headerText="Open Tasks"
+                                width="100%"
+                                class="sapUiTinyMarginBottom summaryCard openCard">
 
-                        <items>
-                            <core:Item key="titleAsc" text="Title (A-Z)" />
-                            <core:Item key="titleDesc" text="Title (Z-A)" />
-                            <core:Item key="dateAsc" text="Due Date (Oldest First)" />
-                            <core:Item key="dateDesc" text="Due Date (Newest First)" />
-                        </items>
+                                <content>
+                                    <ObjectNumber
+                                        number="{taskModel>/openCount}"
+                                        state="Warning"
+                                        emphasized="true" />
+                                </content>
+                            </Panel>
 
-                    </Select>
-                    <Label text="Group By:" />
+                        </HBox>
 
-                    <Select
-                        id="groupSelect"
-                        width="200px"
-                        selectedKey="none"
-                        change=".onGroupChange">
+                        <!-- Search and Filters -->
+                        <HBox
+                            alignItems="Center"
+                            justifyContent="Start"
+                            wrap="Wrap"
+                            class="sapUiMediumMarginTop sapUiSmallMarginBottom">
 
-                        <items>
-                            <core:Item key="none" text="No Grouping" />
-                            <core:Item key="category" text="Category" />
-                            <core:Item key="status" text="Status" />
-                        </items>
+                            <SearchField
+                                id="searchField"
+                                width="200px"
+                                placeholder="Search tasks..."
+                                liveChange=".onSearch" />
 
-                    </Select>
+                            <Label
+                                text="Filter by Status:"
+                                class="sapUiSmallMarginBegin" />
 
-                    <Table
-                        id="taskTable"
-                        items="{
-                            path: 'taskModel>/tasks',
-                            groupHeaderFactory: '.getGroupHeader'
-                        }"
-                        
-                        growing="true"
-                        growingScrollToLoad="true"
-                        itemPress=".onTaskPress"
-                        mode="SingleSelectMaster"
-                        noDataText="No tasks found. Try changing your filters or add a new task.">
+                            <Select
+                                id="statusFilter"
+                                width="160px"
+                                selectedKey="All"
+                                change=".onStatusChange">
 
-                        <columns>
-                            <Column>
-                                <Text text="ID" />
-                            </Column>
-                            <Column>
-                                <Text text="Task" />
-                            </Column>
-                            
+                                <items>
+                                    <core:Item key="All" text="All Statuses" />
+                                    <core:Item key="Open" text="Open" />
+                                    <core:Item key="In Progress" text="In Progress" />
+                                    <core:Item key="Done" text="Done" />
+                                </items>
+                            </Select>
 
-                            <Column
-                                minScreenWidth="Tablet"
-                                demandPopin="true">
-                                <Text text="Category" />
-                            </Column>
+                            <Label
+                                text="Filter by Category:"
+                                class="sapUiSmallMarginBegin" />
 
-                            <Column>
-                                <Text text="Priority" />
-                            </Column>
+                            <Select
+                                id="categoryFilter"
+                                width="160px"
+                                selectedKey="All"
+                                change=".onCategoryChange">
 
-                            <Column>
-                                <Text text="Status" />
-                            </Column>
-                            
-                            <Column
-                                minScreenWidth="Tablet"
-                                demandPopin="true">
-                                <Text text="Due Date" />
-                            </Column> 
-                        </columns>
+                                <items>
+                                    <core:Item key="All" text="All Categories" />
+                                    <core:Item key="Onboarding" text="Onboarding" />
+                                    <core:Item key="Learning" text="Learning" />
+                                    <core:Item key="Planning" text="Planning" />
+                                </items>
+                            </Select>
 
-                        <items>
-                            <ColumnListItem type="Navigation">
-                                <cells>
-                                    <Text text="{taskModel>id}" />
-                                    <Text text="{taskModel>title}" />
-                                    <Text text="{taskModel>category}" />
-                                    <Text text="{taskModel>priority}" />
-                                    <Text text="{taskModel>status}" />
-                                    <Text text="{taskModel>dueDate}" />
-                                </cells>
-                            </ColumnListItem>
-                        </items>
+                            <Label
+                                text="Sort by:"
+                                class="sapUiSmallMarginBegin" />
 
-                    </Table>
-                </HBox>
-                </VBox>
-            </content>
+                            <Select
+                                id="sortSelect"
+                                width="190px"
+                                selectedKey="titleAsc"
+                                change=".onSortChange">
 
-        </Page>
-        <mvc:XMLView
-            id="detailsView"
-            viewName="sprintboard.view.Details" />
+                                <items>
+                                    <core:Item key="titleAsc" text="Title (A-Z)" />
+                                    <core:Item key="titleDesc" text="Title (Z-A)" />
+                                    <core:Item key="dateAsc" text="Due Date (Oldest First)" />
+                                    <core:Item key="dateDesc" text="Due Date (Newest First)" />
+                                </items>
+                            </Select>
 
-    </pages>
+                            <Label
+                                text="Group By:"
+                                class="sapUiSmallMarginBegin" />
 
+                            <Select
+                                id="groupSelect"
+                                width="160px"
+                                selectedKey="none"
+                                change=".onGroupChange">
 
+                                <items>
+                                    <core:Item key="none" text="No Grouping" />
+                                    <core:Item key="category" text="Category" />
+                                    <core:Item key="status" text="Status" />
+                                </items>
+                            </Select>
+
+                        </HBox>
+
+                        <!-- Task Table -->
+                        <Table
+                            id="taskTable"
+                            items="{
+                                path: 'taskModel>/tasks',
+                                groupHeaderFactory: '.getGroupHeader'
+                            }"
+                            growing="true"
+                            growingScrollToLoad="true"
+                            itemPress=".onTaskPress"
+                            mode="SingleSelectMaster"
+                            noDataText="No tasks found. Try changing your filters or add a new task.">
+
+                            <columns>
+                                <Column>
+                                    <Text text="ID" />
+                                </Column>
+
+                                <Column>
+                                    <Text text="Task" />
+                                </Column>
+
+                                <Column
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true">
+                                    <Text text="Category" />
+                                </Column>
+
+                                <Column>
+                                    <Text text="Priority" />
+                                </Column>
+
+                                <Column>
+                                    <Text text="Status" />
+                                </Column>
+
+                                <Column
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true">
+                                    <Text text="Due Date" />
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem type="Navigation">
+                                    <cells>
+                                        <Text text="{taskModel>id}" />
+
+                                        <Text text="{taskModel>title}" />
+
+                                        <Text text="{taskModel>category}" />
+
+                                        <ObjectStatus
+                                            text="{taskModel>priority}"
+                                            state="{= ${taskModel>priority} === 'High' ? 'Error' : ${taskModel>priority} === 'Medium' ? 'Warning' : 'Success' }" />
+
+                                        <ObjectStatus
+                                            text="{taskModel>status}"
+                                            state="{= ${taskModel>status} === 'Done' ? 'Success' : ${taskModel>status} === 'In Progress' ? 'Information' : 'Warning' }" />
+
+                                        <Text text="{taskModel>dueDate}" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+
+                        </Table>
+
+                    </VBox>
+                </content>
+            </Page>
+
+            <mvc:XMLView
+                id="detailsView"
+                viewName="sprintboard.view.Details" />
+
+        </pages>
     </App>
 
 </mvc:View>

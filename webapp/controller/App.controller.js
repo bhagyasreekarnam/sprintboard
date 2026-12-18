@@ -32,10 +32,27 @@ sap.ui.define([
             const iDoneCount = aTasks.filter(function (oTask) {
                 return oTask.status === "Done";
             }).length;
+            const oToday = new Date();
+            oToday.setHours(0, 0, 0, 0);
+
+            const oNextWeek = new Date(oToday);
+            oNextWeek.setDate(oToday.getDate() + 7);
+
+            const iDueThisWeekCount = aTasks.filter(function (oTask) {
+
+                const oDueDate = new Date(oTask.dueDate + "T00:00:00");
+
+                return oTask.status !== "Done" &&
+                    oTask.dueDate &&
+                    oDueDate >= oToday &&
+                    oDueDate <= oNextWeek;
+
+            }).length;
 
             oModel.setProperty("/totalCount", aTasks.length);
             oModel.setProperty("/openCount", iOpenCount);
             oModel.setProperty("/doneCount", iDoneCount);
+            oModel.setProperty("/dueThisWeekCount", iDueThisWeekCount);
             console.log("Total:", aTasks.length);
             console.log("Open:", iOpenCount);
             console.log("Done:", iDoneCount);
