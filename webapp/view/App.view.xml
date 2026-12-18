@@ -1,0 +1,164 @@
+<mvc:View
+    controllerName="sprintboard.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    <App id="app">
+    <pages>
+    <Page
+        id="overviewPage"
+        title="SprintBoard Lite">
+            <content>
+                <VBox class="sapUiSmallMargin">
+
+                    <Title
+                        text="My Tasks"
+                        level="H2" />
+                    <Button
+                        text="New Task"
+                        icon="sap-icon://add"
+                        type="Emphasized"
+                        press=".onAddTask" />
+                <HBox
+                        alignItems="Center"
+                        justifyContent="Start"
+                        wrap="Wrap"
+                        class="sapUiSmallMarginBottom">
+                    
+                    <SearchField
+                        id="searchField"
+                        width="200px"
+                        placeholder="Search tasks..."
+                        liveChange=".onSearch" />
+                    <Label text="Filter by Status:" />
+
+                    <Select
+                        id="statusFilter"
+                        width="200px"
+                        selectedKey="All"
+                        change=".onStatusChange">
+
+                        <items>
+                            <core:Item key="All" text="All Statuses" />
+                            <core:Item key="Open" text="Open" />
+                            <core:Item key="In Progress" text="In Progress" />
+                            <core:Item key="Done" text="Done" />
+                        </items>
+
+                    </Select>
+                    <Label text="Filter by Category:" />
+
+                    <Select
+                        id="categoryFilter"
+                        width="200px"
+                        selectedKey="All"
+                        change=".onCategoryChange">
+
+                        <items>
+                            <core:Item key="All" text="All Categories" />
+                            <core:Item key="Onboarding" text="Onboarding" />
+                            <core:Item key="Learning" text="Learning" />
+                            <core:Item key="Planning" text="Planning" />
+                        </items>
+
+                    </Select>
+                    
+                    <Label text="Sort by:" />
+                    
+                    <Select
+                        id="sortSelect"
+                        width="220px"
+                        selectedKey="titleAsc"
+                        change=".onSortChange">
+
+                        <items>
+                            <core:Item key="titleAsc" text="Title (A-Z)" />
+                            <core:Item key="titleDesc" text="Title (Z-A)" />
+                            <core:Item key="dateAsc" text="Due Date (Oldest First)" />
+                            <core:Item key="dateDesc" text="Due Date (Newest First)" />
+                        </items>
+
+                    </Select>
+                    <Label text="Group By:" />
+
+                    <Select
+                        id="groupSelect"
+                        width="200px"
+                        selectedKey="none"
+                        change=".onGroupChange">
+
+                        <items>
+                            <core:Item key="none" text="No Grouping" />
+                            <core:Item key="category" text="Category" />
+                            <core:Item key="status" text="Status" />
+                        </items>
+
+                    </Select>
+
+                    <Table
+                        id="taskTable"
+                        items="{taskModel>/tasks}"
+                        growing="true"
+                        growingScrollToLoad="true"
+                        itemPress=".onTaskPress"
+                        mode="SingleSelectMaster">
+
+                        <columns>
+                            <Column>
+                                <Text text="ID" />
+                            </Column>
+                            <Column>
+                                <Text text="Task" />
+                            </Column>
+                            
+
+                            <Column
+                                minScreenWidth="Tablet"
+                                demandPopin="true">
+                                <Text text="Category" />
+                            </Column>
+
+                            <Column>
+                                <Text text="Priority" />
+                            </Column>
+
+                            <Column>
+                                <Text text="Status" />
+                            </Column>
+                            
+                            <Column
+                                minScreenWidth="Tablet"
+                                demandPopin="true">
+                                <Text text="Due Date" />
+                            </Column> 
+                        </columns>
+
+                        <items>
+                            <ColumnListItem type="Navigation">
+                                <cells>
+                                    <Text text="{taskModel>id}" />
+                                    <Text text="{taskModel>title}" />
+                                    <Text text="{taskModel>category}" />
+                                    <Text text="{taskModel>priority}" />
+                                    <Text text="{taskModel>status}" />
+                                    <Text text="{taskModel>dueDate}" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+
+                    </Table>
+                </HBox>
+                </VBox>
+            </content>
+
+        </Page>
+        <mvc:XMLView
+            id="detailsView"
+            viewName="sprintboard.view.Details" />
+
+    </pages>
+
+
+    </App>
+
+</mvc:View>

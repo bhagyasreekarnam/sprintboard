@@ -1,0 +1,60 @@
+<mvc:View
+    controllerName="sprintboard.controller.Details"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        title="Task Details"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+            <VBox class="sapUiMediumMargin">
+
+                <Title
+                    text="{taskModel>title}"
+                    level="H1" />
+
+                <ObjectStatus
+                    title="Task ID"
+                    text="{taskModel>id}" />
+
+                <ObjectStatus
+                    title="Category"
+                    text="{taskModel>category}" />
+
+                <ObjectStatus
+                    title="Priority"
+                    text="{taskModel>priority}" />
+
+                <ObjectStatus
+                    title="Status"
+                    text="{taskModel>status}" />
+
+                <ObjectStatus
+                    title="Due Date"
+                    text="{taskModel>dueDate}" />
+
+                <Label text="Description" />
+
+                <Text text="{taskModel>description}" />
+                <Button
+                text="Mark as Done"
+                type="Accept"
+                press=".onMarkDone" />
+                <Button
+                text="Edit Task"
+                type="Emphasized"
+                press=".onEditTask" />
+                <Button
+                text="Delete Task"
+                icon="sap-icon://delete"
+                type="Reject"
+                press=".onDeleteTask" />
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>

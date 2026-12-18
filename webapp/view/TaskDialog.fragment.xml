@@ -1,0 +1,101 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+
+    <Dialog
+        id="taskDialog"
+        title="Task Details"
+        contentWidth="450px"
+        stretchOnPhone="true">
+
+        <content>
+            <VBox class="sapUiMediumMargin">
+            <Label text="Task Title" required="true" />
+
+            <Input
+                id="titleInput"
+                placeholder="Enter task title"
+                maxLength="70" />
+
+            <Label text="Category" required="true" />
+            <Select
+                id="categoryInput"
+                width="100%"
+                selectedKey="Onboarding">
+
+                <items>
+                    <core:Item key="Onboarding" text="Onboarding" />
+                    <core:Item key="Learning" text="Learning" />
+                    <core:Item key="Planning" text="Planning" />
+                </items>
+
+            </Select>
+
+            <Label text="Priority" required="true" />
+            <RadioButtonGroup
+                id="priorityInput"
+                columns="3"
+                selectedIndex="1">
+
+                <buttons>
+                    <RadioButton text="Low" />
+                    <RadioButton text="Medium" />
+                    <RadioButton text="High" />
+                </buttons>
+
+            </RadioButtonGroup>
+
+            <Label text="Status" required="true" />
+            <Select
+                id="statusInput"
+                width="100%"
+                selectedKey="Open">
+
+                <items>
+                    <core:Item key="Open" text="Open" />
+                    <core:Item key="In Progress" text="In Progress" />
+                    <core:Item key="Done" text="Done" />
+                </items>
+
+            </Select>
+
+            <Label text="Due Date" required="true" />
+            <DatePicker
+                id="dueDateInput"
+                width="100%"
+                placeholder="Select due date"
+                displayFormat="dd MMM yyyy"
+                valueFormat="yyyy-MM-dd" />
+            <Label text="Description" />
+
+            <TextArea
+                id="descriptionInput"
+                width="100%"
+                rows="3"
+                maxLength="250"
+                placeholder="Enter task description (optional)" />
+            <CheckBox
+            id="favoriteInput"
+            text="Mark as Favorite"
+            selected="false" />
+                <!-- Form fields will go here -->
+
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                text="Save"
+                type="Emphasized"
+                press=".onSaveTask" />
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="Cancel"
+                press=".onCancelTask" />
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

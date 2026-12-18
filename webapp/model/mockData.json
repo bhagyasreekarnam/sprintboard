@@ -1,0 +1,124 @@
+{
+  "tasks": [
+    {
+      "id": "T101",
+      "title": "Draft kickoff checklist",
+      "category": "Onboarding",
+      "priority": "High",
+      "status": "Open",
+      "dueDate": "2026-12-18",
+      "description": "Prepare agenda",
+      "favorite": false
+    },
+    {
+      "id": "T102",
+      "title": "Review UI5 controls",
+      "category": "Learning",
+      "priority": "Medium",
+      "status": "In Progress",
+      "dueDate": "2026-12-19",
+      "description": "Explore SAPUI5 controls",
+      "favorite": true
+    },
+    {
+      "id": "T103",
+      "title": "Prepare UI sketches",
+      "category": "Planning",
+      "priority": "Low",
+      "status": "Open",
+      "dueDate": "2026-12-20",
+      "description": "Create initial wireframes",
+      "favorite": false
+    },
+    {
+      "id": "T104",
+      "title": "Document delivery notes",
+      "category": "Planning",
+      "priority": "High",
+      "status": "Done",
+      "dueDate": "2026-12-21",
+      "description": "Document project progress",
+      "favorite": false
+    },
+    {
+      "id": "T105",
+      "title": "Set up development environment",
+      "category": "Onboarding",
+      "priority": "Medium",
+      "status": "Done",
+      "dueDate": "2026-12-22",
+      "description": "Install required tools",
+      "favorite": true
+    },
+    {
+      "id": "T106",
+      "title": "Learn JSONModel binding",
+      "category": "Learning",
+      "priority": "High",
+      "status": "In Progress",
+      "dueDate": "2026-12-23",
+      "description": "Practise property binding",
+      "favorite": false
+    },
+    {
+      "id": "T107",
+      "title": "Prepare team introduction",
+      "category": "Onboarding",
+      "priority": "Low",
+      "status": "Open",
+      "dueDate": "2026-12-24",
+      "description": "Prepare introduction slides",
+      "favorite": false
+    },
+    {
+      "id": "T108",
+      "title": "Study XML views",
+      "category": "Learning",
+      "priority": "Medium",
+      "status": "Open",
+      "dueDate": "2026-12-25",
+      "description": "Practise XML view creation",
+      "favorite": true
+    },
+    {
+      "id": "T109",
+      "title": "Review project requirements",
+      "category": "Planning",
+      "priority": "High",
+      "status": "In Progress",
+      "dueDate": "2026-12-26",
+      "description": "Review assignment checklist",
+      "favorite": false
+    },
+    {
+      "id": "T110",
+      "title": "Create navigation plan",
+      "category": "Planning",
+      "priority": "Low",
+      "status": "Done",
+      "dueDate": "2026-12-27",
+      "description": "Plan overview and details navigation",
+      "favorite": false
+    },
+    {
+      "id": "T111",
+      "title": "Practise controller events",
+      "category": "Learning",
+      "priority": "High",
+      "status": "Open",
+      "dueDate": "2026-12-28",
+      "description": "Practise button event handling",
+      "favorite": true
+    },
+    {
+      "id": "T112",
+      "title": "Prepare project documentation",
+      "category": "Onboarding",
+      "priority": "Medium",
+      "status": "In Progress",
+      "dueDate": "2026-12-29",
+      "description": "Write project README",
+      "favorite": false
+    }
+  ]
+}
