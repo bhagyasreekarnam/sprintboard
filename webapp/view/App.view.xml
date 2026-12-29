@@ -29,6 +29,7 @@
                             wrap="Wrap"
                             justifyContent="SpaceBetween"
                             class="sapUiMediumMarginTop">
+                            <!--
                                 <Panel
                                     headerText="Favorite Tasks"
                                     width="100%"
@@ -41,7 +42,7 @@
                                             emphasized="true" />
                                     </content>
                                 
-                                </Panel>
+                                </Panel>-->
                               
                             
 
