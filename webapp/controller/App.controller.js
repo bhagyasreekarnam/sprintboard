@@ -304,6 +304,15 @@ sap.ui.define([
             aTasks.push(oNewTask);
 
             oModel.setProperty("/tasks", aTasks);
+              const aFavoriteTasks = aTasks.filter(function (oTask) {
+        return oTask.favorite === true;
+    });
+
+    // Update favorite tasks list
+    oModel.setProperty("/favoriteTasks", aFavoriteTasks);
+
+    // Update favorite count
+    oModel.setProperty("/favoriteCount", aFavoriteTasks.length);
             this.updateTaskCounts();
             this.byId("taskDialog").close();
 
