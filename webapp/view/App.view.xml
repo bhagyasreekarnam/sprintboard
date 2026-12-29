@@ -29,6 +29,21 @@
                             wrap="Wrap"
                             justifyContent="SpaceBetween"
                             class="sapUiMediumMarginTop">
+                                <Panel
+                                    headerText="Favorite Tasks"
+                                    width="100%"
+                                    class="sapUiTinyMarginBottom summaryCard favoriteCard">
+                                
+                                    <content>
+                                        <ObjectNumber
+                                            number="{taskModel>/favoriteCount}"
+                                            state="Success"
+                                            emphasized="true" />
+                                    </content>
+                                
+                                </Panel>
+                              
+                            
 
                             <Panel
                                 headerText="Completed Tasks"
