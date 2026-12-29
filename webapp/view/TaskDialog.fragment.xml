@@ -80,10 +80,11 @@
                 text="0/250 characters"
                 class="sapUiTinyMarginTop"
             />
+            <!--
             <CheckBox
             id="favoriteInput"
             text="Mark as Favorite"
-            selected="false" />
+            selected="{taskModel>/selectedTask/isFavorite}" /> -->
                 <!-- Form fields will go here -->
 
             </VBox>
